@@ -187,6 +187,7 @@
     opacity: 0;
     transform: translateY(32px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -210,17 +211,41 @@
 }
 
 /* 2. Stagger delays for grid children */
-.stagger-1 { animation-delay: 0ms; }
-.stagger-2 { animation-delay: 80ms; }
-.stagger-3 { animation-delay: 160ms; }
-.stagger-4 { animation-delay: 240ms; }
-.stagger-5 { animation-delay: 320ms; }
-.stagger-6 { animation-delay: 400ms; }
+.stagger-1 {
+  animation-delay: 0ms;
+}
+
+.stagger-2 {
+  animation-delay: 80ms;
+}
+
+.stagger-3 {
+  animation-delay: 160ms;
+}
+
+.stagger-4 {
+  animation-delay: 240ms;
+}
+
+.stagger-5 {
+  animation-delay: 320ms;
+}
+
+.stagger-6 {
+  animation-delay: 400ms;
+}
 
 /* 3. Floating animation for hero image */
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-12px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 .animate-float {
@@ -229,8 +254,13 @@
 
 /* 4. Button shine sweep on hover */
 @keyframes shine-sweep {
-  0%   { left: -75%; }
-  100% { left: 125%; }
+  0% {
+    left: -75%;
+  }
+
+  100% {
+    left: 125%;
+  }
 }
 
 .btn-shine {
@@ -245,12 +275,10 @@
   left: -75%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255 255 255 / 0.25),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255 255 255 / 0.25),
+      transparent);
   pointer-events: none;
   transition: none;
 }
@@ -262,7 +290,7 @@
 /* 5. Card hover lift — composable utility */
 .hover-lift {
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.3s ease;
+    box-shadow 0.3s ease;
 }
 
 .hover-lift:hover {
@@ -284,7 +312,7 @@
 /* 7. Social icon hover pop */
 .social-pop {
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-              color 0.25s ease;
+    color 0.25s ease;
 }
 
 .social-pop:hover {
@@ -293,8 +321,13 @@
 
 /* 8. Section title gradient underline reveal */
 @keyframes underline-grow {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .title-reveal {
@@ -327,8 +360,15 @@
 
 /* 9. Subtle pulse for CTA emphasis */
 @keyframes gentle-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.3); }
-  50%      { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
+  }
 }
 
 .cta-pulse {

@@ -1,3 +1,4 @@
+import "@fontsource-variable/noto-sans-jp";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Noto_Sans, Noto_Sans_JP } from "next/font/google";
