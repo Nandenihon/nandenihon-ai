@@ -3,11 +3,8 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import type { ArticleView } from "@/lib/news";
-import {
-  defaultLanguage,
-  type LandingTranslations,
-  type Language,
-} from "@/lib/i18n";
+import type { LandingTranslations } from "@/lib/i18n";
+import { defaultLanguage, type Language } from "@/lib/i18n-client";
 import { CardNews, Chips } from "@repo/ui";
 
 interface ArticleSelectionProps {

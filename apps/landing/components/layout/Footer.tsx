@@ -2,16 +2,15 @@
 
 import {
   getLanguage,
-  homeTranslations,
+  navFooterTranslations,
   type Language,
-} from "@/lib/i18n";
+} from "@/lib/i18n-client";
+import { CONTACT, CONTACT_LINKS } from "@/lib/contact";
 import { Instagram, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import React from "react";
-import FormInput from "../ui/FormInput";
-import { CONTACT, CONTACT_LINKS } from "@/lib/contact";
 
 function withLanguage(href: string, language: Language) {
   return language === "id" ? href : `${href}?lang=${language}`;
@@ -20,7 +19,7 @@ function withLanguage(href: string, language: Language) {
 function NewFooter() {
   const searchParams = useSearchParams();
   const language = getLanguage(searchParams.get("lang"));
-  const t = homeTranslations[language];
+  const t = navFooterTranslations[language];
   const links = [
     { title: t.nav.home, href: "/" },
     { title: t.nav.about, href: "/about" },
@@ -37,9 +36,10 @@ function NewFooter() {
             <div className="lg:w-95 w-full">
               <div className="relative h-13 w-29">
                 <Image
-                  src="/images/logo-nandenihon.png"
+                  src="/images/logo-nandenihon.webp"
                   alt="Nande Nihon Logo"
                   fill
+                  sizes="116px"
                   className="object-contain object-left"
                 />
               </div>
@@ -75,16 +75,6 @@ function NewFooter() {
                 </a>
               </div>
             </div>
-          </div>
-          <div className="mt-15 lg:w-150 flex items-end gap-3 sm:gap-5 mx-auto">
-            <FormInput
-              icon={<Mail className="w-5 h-5 text-primary-base" />}
-              label={t.footer.subscribeLabel}
-              placeholder={t.footer.subscribePlaceholder}
-            />
-            <button type="button" className="btn shrink-0 whitespace-nowrap bg-white border border-primary-base text-primary-base">
-              {t.footer.subscribeButton}
-            </button>
           </div>
         </div>
       </div>

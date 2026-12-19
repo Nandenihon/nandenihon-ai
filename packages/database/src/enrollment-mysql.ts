@@ -1,5 +1,5 @@
 import type { PoolConnection, ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import { getConnection, queryMySQL } from "./mysql-connection";
+import { getConnection, queryMySQL, shouldSkipRuntimeDdl } from "./mysql-connection";
 
 export type PortalClassStatus = "draft" | "published" | "closed" | "archived";
 export type ApplicationStatus = "draft" | "submitted" | "under_review" | "accepted" | "rejected" | "withdrawn";
@@ -48,7 +48,8 @@ async function addColumnIfMissing(table: string, column: string, definition: str
 
 let enrollmentTablesReady: Promise<void> | null = null;
 
-export async function ensureEnrollmentTables(): Promise<void> {
+export async function ensureEnrollmentTables(force = false): Promise<void> {
+    if (shouldSkipRuntimeDdl(force)) return;
     if (!enrollmentTablesReady) {
         enrollmentTablesReady = ensureEnrollmentTablesUncached().catch((error) => {
             enrollmentTablesReady = null;

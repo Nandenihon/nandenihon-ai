@@ -1,4 +1,3 @@
-import { IconProps } from "./types";
 import React from "react";
 
 function StarTag({ className }: { className?: string }) {

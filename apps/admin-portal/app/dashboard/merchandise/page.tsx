@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { shouldBypassImageOptimizer } from "@repo/utils/client-image";
 import ImageUploadField from "@/app/components/ImageUploadField";
 import type { MerchandiseItem } from "@repo/types";
 
@@ -353,6 +354,7 @@ export default function MerchandisePage() {
                                     alt={item.title}
                                     fill
                                     sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw"
+                                    unoptimized={shouldBypassImageOptimizer(getPreviewSrc(item.image_url))}
                                     className="object-cover"
                                 />
                             </div>

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { shouldBypassImageOptimizer } from "@repo/utils/client-image";
 import type { Class, CreateClassInput, UpdateClassInput } from "@repo/types";
 import { DateTimePicker } from "@repo/ui";
 import ImageUploadField from "@/app/components/ImageUploadField";
@@ -422,6 +423,7 @@ export default function ClassesPage() {
                                         alt={classItem.class_name}
                                         fill
                                         sizes="(min-width: 768px) 33vw, 100vw"
+                                        unoptimized={shouldBypassImageOptimizer(classItem.image_banner)}
                                         className="object-cover"
                                     />
                                 )}

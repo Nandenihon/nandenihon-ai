@@ -9,12 +9,12 @@ type Benefit = {
 };
 
 const benefitImages = [
-  "/images/benefit/0.png",
-  "/images/benefit/1.png",
-  "/images/benefit/2.png",
-  "/images/benefit/3.png",
-  "/images/benefit/4.png",
-  "/images/benefit/5.png",
+  "/images/benefit/0.webp",
+  "/images/benefit/1.webp",
+  "/images/benefit/2.webp",
+  "/images/benefit/3.webp",
+  "/images/benefit/4.webp",
+  "/images/benefit/5.webp",
 ] as const;
 
 const BenefitCard = ({ image, title, description }: Benefit) => (

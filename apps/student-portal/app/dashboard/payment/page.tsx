@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { compressImageInBrowser } from "@repo/utils/client-image";
 
 type PassedAttempt = {
     id: number; class_name: string; class_code: string; score: number;
@@ -70,10 +71,11 @@ export default function PaymentPage() {
         if (!passedAttempt || !file) return;
         setSubmitting(true);
         setError(""); setNotice("");
+        const preparedFile = await compressImageInBrowser(file, { maxDimension: 1400, quality: 0.82 });
         const body = new FormData();
         body.append("attemptId", String(passedAttempt.id));
         body.append("amount", String(PAYMENT_AMOUNT));
-        body.append("file", file);
+        body.append("file", preparedFile);
         const response = await fetch("/api/payment", { method: "POST", body });
         const data = await response.json();
         setSubmitting(false);

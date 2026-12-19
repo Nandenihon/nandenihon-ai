@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { shouldBypassImageOptimizer } from "@/lib/images";
 
 export type WebinarItemProps = {
   id: number;
@@ -22,6 +23,7 @@ const WebinarItem = (props: WebinarItemProps) => {
           src={props.image}
           fill
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+          unoptimized={shouldBypassImageOptimizer(props.image)}
           className="rounded-lg object-cover"
           alt={props.title}
         />

@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { headers } from "next/headers";
 import Image from "next/image";
+import { shouldBypassImageOptimizer } from "@repo/utils/client-image";
 import { queryMySQL, type RowDataPacket, listCourses, ensureLmsTables } from "@repo/database";
 import type { LmsCourse } from "@repo/database";
 
@@ -162,6 +163,7 @@ export default async function LecturerDashboardPage() {
                                                 alt={course.title}
                                                 fill
                                                 sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw"
+                                                unoptimized={shouldBypassImageOptimizer(course.thumbnail)}
                                                 className="object-cover transition-transform duration-300 group-hover:scale-105"
                                             />
                                         ) : (

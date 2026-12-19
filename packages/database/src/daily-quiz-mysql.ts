@@ -1,4 +1,4 @@
-import { queryMySQL, type ResultSetHeader, type RowDataPacket } from "./mysql-connection";
+import { queryMySQL, shouldSkipRuntimeDdl, type ResultSetHeader, type RowDataPacket } from "./mysql-connection";
 
 export interface DailyQuizQuestion {
     id: number;
@@ -239,7 +239,8 @@ async function ensureIndex(
     }
 }
 
-export async function ensureDailyQuizTables(): Promise<void> {
+export async function ensureDailyQuizTables(force = false): Promise<void> {
+    if (shouldSkipRuntimeDdl(force)) return;
     if (!dailyQuizReady) {
         dailyQuizReady = (async () => {
             await queryMySQL(`

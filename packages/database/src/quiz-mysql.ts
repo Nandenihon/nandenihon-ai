@@ -1,4 +1,4 @@
-import { queryMySQL, type ResultSetHeader, type RowDataPacket } from "./mysql-connection";
+import { queryMySQL, shouldSkipRuntimeDdl, type ResultSetHeader, type RowDataPacket } from "./mysql-connection";
 
 // "N5"/"N4" are kept for the legacy public landing-site quiz (apps/landing/app/class/*),
 // which still only ever passes those two literal levels. The other three are the
@@ -66,8 +66,8 @@ function mapQuestion(row: QuestionRow): QuizQuestion {
 
 let quizTablesEnsured = false;
 
-export async function ensureQuizTables(): Promise<void> {
-    if (quizTablesEnsured) return;
+export async function ensureQuizTables(force = false): Promise<void> {
+    if (shouldSkipRuntimeDdl(force) || quizTablesEnsured) return;
     const pointsColumn = await queryMySQL<RowDataPacket[]>("SHOW COLUMNS FROM questions LIKE 'points'");
     if (pointsColumn.length === 0) {
         await queryMySQL("ALTER TABLE questions ADD COLUMN points INT UNSIGNED NOT NULL DEFAULT 1 AFTER correct_answer");

@@ -1,35 +1,10 @@
-export const languages = [
-  {
-    code: "id",
-    label: "Indonesia",
-    shortLabel: "ID",
-    flagSrc: "/images/flags/id.png",
-  },
-  {
-    code: "en",
-    label: "English",
-    shortLabel: "EN",
-    flagSrc: "/images/flags/en.png",
-  },
-  {
-    code: "ja",
-    label: "日本語",
-    shortLabel: "JA",
-    flagSrc: "/images/flags/ja.png",
-  },
-] as const;
-
-export type Language = (typeof languages)[number]["code"];
-
-export const defaultLanguage: Language = "id";
-
-export function getLanguage(value?: string | string[] | null): Language {
-  const language = Array.isArray(value) ? value[0] : value;
-
-  return languages.some((item) => item.code === language)
-    ? (language as Language)
-    : defaultLanguage;
-}
+import type { Language } from "./i18n-client";
+export {
+  defaultLanguage,
+  getLanguage,
+  languages,
+  type Language,
+} from "./i18n-client";
 
 export const homeTranslations = {
   id: {
@@ -401,12 +376,12 @@ export const landingTranslations = {
         title: "Mulai dari mana kita berdiskusi?",
         description: "Pilih topik yang paling relate sama kebutuhan kamu saat ini.",
         items: [
-          { image: "/images/benefit/0.png", title: "Pendidikan", description: "Mengurangi beban di tengah tuntutan akademik" },
-          { image: "/images/benefit/1.png", title: "Karier", description: "Menghadapi tekanan kerja dan mengatasi kelelahan mental" },
-          { image: "/images/benefit/2.png", title: "Pribadi", description: "Berdamai dengan pikiran yang tak kunjung tenang" },
-          { image: "/images/benefit/3.png", title: "Sosial", description: "Membangun hubungan sosial yang lebih sehat" },
-          { image: "/images/benefit/4.png", title: "Keluarga", description: "Memahami dan memperbaiki dinamika dalam keluarga" },
-          { image: "/images/benefit/5.png", title: "Relationship", description: "Menata hubungan dengan pasangan atau orang terdekat" },
+          { image: "/images/benefit/0.webp", title: "Pendidikan", description: "Mengurangi beban di tengah tuntutan akademik" },
+          { image: "/images/benefit/1.webp", title: "Karier", description: "Menghadapi tekanan kerja dan mengatasi kelelahan mental" },
+          { image: "/images/benefit/2.webp", title: "Pribadi", description: "Berdamai dengan pikiran yang tak kunjung tenang" },
+          { image: "/images/benefit/3.webp", title: "Sosial", description: "Membangun hubungan sosial yang lebih sehat" },
+          { image: "/images/benefit/4.webp", title: "Keluarga", description: "Memahami dan memperbaiki dinamika dalam keluarga" },
+          { image: "/images/benefit/5.webp", title: "Relationship", description: "Menata hubungan dengan pasangan atau orang terdekat" },
         ],
       },
       steps: {
@@ -585,12 +560,12 @@ export const landingTranslations = {
         title: "Where should we start the discussion?",
         description: "Choose the topic that best matches what you need right now.",
         items: [
-          { image: "/images/benefit/0.png", title: "Education", description: "Reduce the pressure of academic demands" },
-          { image: "/images/benefit/1.png", title: "Career", description: "Handle work pressure and mental fatigue" },
-          { image: "/images/benefit/2.png", title: "Personal", description: "Make peace with restless thoughts" },
-          { image: "/images/benefit/3.png", title: "Social", description: "Build healthier social relationships" },
-          { image: "/images/benefit/4.png", title: "Family", description: "Understand and improve family dynamics" },
-          { image: "/images/benefit/5.png", title: "Relationship", description: "Work through things with a partner or someone close" },
+          { image: "/images/benefit/0.webp", title: "Education", description: "Reduce the pressure of academic demands" },
+          { image: "/images/benefit/1.webp", title: "Career", description: "Handle work pressure and mental fatigue" },
+          { image: "/images/benefit/2.webp", title: "Personal", description: "Make peace with restless thoughts" },
+          { image: "/images/benefit/3.webp", title: "Social", description: "Build healthier social relationships" },
+          { image: "/images/benefit/4.webp", title: "Family", description: "Understand and improve family dynamics" },
+          { image: "/images/benefit/5.webp", title: "Relationship", description: "Work through things with a partner or someone close" },
         ],
       },
       steps: {
@@ -769,12 +744,12 @@ export const landingTranslations = {
         title: "どこから相談を始めますか？",
         description: "今のあなたに一番近いテーマを選んでください。",
         items: [
-          { image: "/images/benefit/0.png", title: "教育", description: "学業のプレッシャーを軽くする" },
-          { image: "/images/benefit/1.png", title: "キャリア", description: "仕事のストレスや心の疲れに向き合う" },
-          { image: "/images/benefit/2.png", title: "個人", description: "落ち着かない気持ちと向き合う" },
-          { image: "/images/benefit/3.png", title: "人間関係", description: "より健やかな人間関係を築く" },
-          { image: "/images/benefit/4.png", title: "家族", description: "家族との関係を理解し、より良くする" },
-          { image: "/images/benefit/5.png", title: "恋愛・パートナー", description: "パートナーや身近な人との関係を見つめ直す" },
+          { image: "/images/benefit/0.webp", title: "教育", description: "学業のプレッシャーを軽くする" },
+          { image: "/images/benefit/1.webp", title: "キャリア", description: "仕事のストレスや心の疲れに向き合う" },
+          { image: "/images/benefit/2.webp", title: "個人", description: "落ち着かない気持ちと向き合う" },
+          { image: "/images/benefit/3.webp", title: "人間関係", description: "より健やかな人間関係を築く" },
+          { image: "/images/benefit/4.webp", title: "家族", description: "家族との関係を理解し、より良くする" },
+          { image: "/images/benefit/5.webp", title: "恋愛・パートナー", description: "パートナーや身近な人との関係を見つめ直す" },
         ],
       },
       steps: {

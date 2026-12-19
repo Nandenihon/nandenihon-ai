@@ -131,9 +131,10 @@ export default async function AboutPage({ searchParams }: AboutPageProps) {
             <div className="w-full lg:w-1/2 relative z-10 flex justify-center lg:justify-start -mt-20">
               <div className="relative w-[90%] max-w-[503px] aspect-[503/453] bg-[#ffde72] rounded-[40px] overflow-hidden shadow-xl rotate-[2deg]">
                 <Image
-                  src="/images/Rectangle 6.png"
+                  src="/images/Rectangle 6.webp"
                   alt={t.imageAlt}
                   fill
+                  sizes="(min-width: 1024px) 503px, 90vw"
                   className="object-cover"
                   priority
                 />

@@ -1,7 +1,7 @@
 import type { LandingTranslations } from "@/lib/i18n";
 import React from "react";
 import Image from "next/image";
-import StarTag from "../../../../packages/ui/src/icons/StarTag";
+import { StarTag } from "@repo/ui";
 
 type HeroSectionProps = {
   t: LandingTranslations["classPage"]["hero"];
@@ -9,7 +9,7 @@ type HeroSectionProps = {
 
 function HeroSection({ t }: HeroSectionProps) {
   return (
-    <div className="relative lg:h-[800px] h-[600px] w-full bg-[url('/images/bg-class.png')] bg-cover bg-center ">
+    <div className="relative lg:h-[800px] h-[600px] w-full bg-[url('/images/bg-class.webp')] bg-cover bg-center ">
       <div className="relative max-w-7xl z-10 flex pt-58 px-6 lg:px-8 mx-auto justify-between">
         <div>
           <div className="bg-primary-20 border-2 border-primary-50 inline-block px-2 py-1.5 rounded-full text-primary-50 font-bold text-sm mb-6">
@@ -29,7 +29,7 @@ function HeroSection({ t }: HeroSectionProps) {
         </div>
 
         <Image
-          src="/images/hero-class.png"
+          src="/images/hero-class.webp"
           alt={t.imageAlt}
           width={489}
           height={392}

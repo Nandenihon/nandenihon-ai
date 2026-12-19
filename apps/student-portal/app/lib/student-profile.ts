@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { queryMySQL, type RowDataPacket } from "@repo/database";
+import { queryMySQL, shouldSkipRuntimeDdl, type RowDataPacket } from "@repo/database";
 import { COOKIE_NAME, verifyToken } from "./auth";
 
 export async function getProfileSession(request: NextRequest) {
@@ -9,7 +9,8 @@ export async function getProfileSession(request: NextRequest) {
 
 let profileTableReady: Promise<void> | null = null;
 
-export async function ensureProfileTable() {
+export async function ensureProfileTable(force = false) {
+    if (shouldSkipRuntimeDdl(force)) return;
     if (!profileTableReady) {
         profileTableReady = ensureProfileTableUncached().catch((error) => {
             profileTableReady = null;

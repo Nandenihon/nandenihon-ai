@@ -2,10 +2,10 @@
 
 import {
   getLanguage,
-  homeTranslations,
   languages,
+  navFooterTranslations,
   type Language,
-} from "@/lib/i18n";
+} from "@/lib/i18n-client";
 import { getStudentPortalUrl } from "@/lib/studentPortal";
 import { ChevronDown, MenuIcon, X } from "lucide-react";
 import Image from "next/image";
@@ -31,7 +31,7 @@ export default function NewNavbar() {
   const language = getLanguage(searchParams.get("lang"));
   const currentLanguage =
     languages.find((item) => item.code === language) ?? languages[0];
-  const t = homeTranslations[language].nav;
+  const t = navFooterTranslations[language].nav;
   const studentPortalUrl = getStudentPortalUrl();
 
   useEffect(() => {
@@ -153,9 +153,10 @@ export default function NewNavbar() {
           >
             <div className="relative h-10 w-32">
               <Image
-                src="/images/logo-nandenihon.png"
+                src="/images/logo-nandenihon.webp"
                 alt="Nande Nihon Logo"
                 fill
+                sizes="128px"
                 className="object-contain object-left"
                 priority
               />

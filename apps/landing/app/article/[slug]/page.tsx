@@ -11,6 +11,7 @@ import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/article/Breadcrumb";
 import ArticleSidebar from "@/components/article/ArticleSidebar";
 import { CategoryTag } from "@repo/ui";
+import { shouldBypassImageOptimizer } from "@/lib/images";
 
 /**
  * Pre-build all known article slugs at build time.
@@ -213,8 +214,10 @@ export default async function ArticleDetailPage(props: {
       <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-10 group">
         <Image
           alt={article.title}
-          src={article.image || "/images/placeholder.jpg"}
+          src={article.image || "/images/placeholder.webp"}
           fill
+          sizes="(min-width: 1280px) 1216px, 100vw"
+          unoptimized={shouldBypassImageOptimizer(article.image)}
           className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
           priority
         />

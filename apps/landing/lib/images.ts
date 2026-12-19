@@ -1,4 +1,6 @@
-export const LOCAL_IMAGE_FALLBACK = "/images/Rectangle 6.png";
+export { shouldBypassImageOptimizer } from "@repo/utils/client-image";
+
+export const LOCAL_IMAGE_FALLBACK = "/images/Rectangle 6.webp";
 
 const ABSOLUTE_URL_PATTERN = /^https?:\/\//i;
 const GOOGLE_DRIVE_HOSTS = new Set(["drive.google.com", "www.drive.google.com"]);
@@ -24,7 +26,7 @@ function getGoogleDriveFileId(value: string): string | null {
   }
 }
 
-function shouldUseConfiguredUploadBaseUrl(value: string | undefined) {
+function shouldUseConfiguredUploadBaseUrl(value: string | undefined): value is string {
   if (!value) {
     return false;
   }
@@ -114,6 +116,10 @@ export function resolveUploadImageUrl(
   }
 
   if (source.startsWith(UPLOAD_PATH_PREFIX)) {
+    const objectKey = source.slice(UPLOAD_PATH_PREFIX.length);
+    if (shouldUseConfiguredUploadBaseUrl(UPLOAD_BASE_URL)) {
+      return `${UPLOAD_BASE_URL}/${objectKey}`;
+    }
     return source;
   }
 
@@ -128,14 +134,9 @@ export function resolveUploadImageUrl(
   return `${UPLOAD_PATH_PREFIX}${source.replace(/^\/+/, "")}`;
 }
 
-// WordPress stores media links as nandenihon.com/blog/wp-content/... (the old proxy path, now 403).
 const WORDPRESS_PROXIED_MEDIA_URL_PATTERN = /https?:\/\/(?:www\.)?nandenihon\.com\/blog\/wp-content\/uploads\//gi;
 const WORDPRESS_RELATIVE_MEDIA_PATTERN = /(["'\s,(])\/blog\/wp-content\/uploads\//g;
 
-/**
- * Rewrites media URLs inside WordPress article HTML (img src, srcset, links) to blog.nandenihon.com,
- * where the files are actually served.
- */
 export function normalizeWordPressContent(html: string | null | undefined) {
   if (!html) return html ?? "";
   return html
