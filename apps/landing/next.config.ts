@@ -8,31 +8,28 @@ const withBundleAnalyzer = createBundleAnalyzer({
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 const uploadUrl = process.env.NEXT_PUBLIC_UPLOAD_BASE_URL;
+const studentPortalUrl = (
+  process.env.NEXT_PUBLIC_STUDENT_PORTAL_URL ||
+  (process.env.NODE_ENV === "development" ? "http://localhost:3001" : "https://student.nandenihon.com")
+).replace(/\/$/, "");
 const legacyUploadHosts = new Set(["nandenihon.com", "www.nandenihon.com"]);
 
 function createUploadImagePattern(value: string | undefined, pathname?: string) {
-  return value
-    ? (() => {
-      try {
-        const url = new URL(value);
-        const patternPathname =
-          pathname || `${url.pathname.replace(/\/$/, "") || ""}/**`;
-
-        if (legacyUploadHosts.has(url.hostname)) {
-          return null;
-        }
-
-        return {
-          protocol: url.protocol.replace(":", "") as "http" | "https",
-          hostname: url.hostname,
-          port: url.port,
-          pathname: patternPathname,
-        };
-      } catch {
-        return null;
-      }
-    })()
-    : null;
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (legacyUploadHosts.has(url.hostname)) {
+      return null;
+    }
+    return {
+      protocol: url.protocol.replace(":", "") as "http" | "https",
+      hostname: url.hostname,
+      port: url.port,
+      pathname: pathname || `${url.pathname.replace(/\/$/, "") || ""}/**`,
+    };
+  } catch {
+    return null;
+  }
 }
 
 const uploadImagePatterns = [
@@ -42,12 +39,13 @@ const uploadImagePatterns = [
 
 const nextConfig: NextConfig = {
   transpilePackages: ["@repo/ui", "@repo/database", "@repo/types", "@repo/utils"],
-  serverExternalPackages: ["ssh2", "mysql2"],
+  serverExternalPackages: ["ssh2", "mysql2", "sharp"],
   turbopack: {
     root: path.resolve(__dirname, "../../"),
   },
   images: {
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       {
         protocol: "https",
@@ -55,22 +53,13 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "www.nandenihon.com",
-        pathname: "/blog/wp-content/uploads/**",
-      },
-      {
-        protocol: "https",
         hostname: "nandenihon.com",
-        pathname: "/blog/wp-content/uploads/**",
+        pathname: "/**",
       },
       {
         protocol: "https",
-        hostname: "blog.nandenihon.com",
-        pathname: "/wp-content/uploads/**",
-      },
-      {
-        protocol: "https",
-        hostname: "drive.google.com",
+        hostname: "**.nandenihon.com",
+        pathname: "/**",
       },
       {
         protocol: "https",
@@ -78,14 +67,34 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "pub-3100e4c32b054e6598de798c71120dc1.r2.dev",
+        hostname: "**.r2.dev",
         pathname: "/**",
       },
       ...uploadImagePatterns,
     ],
   },
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
+          },
+        ],
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      {
+        source: "/class/:flow(register|quiz|result|payment|confirm|submitted|information-and-rules)",
+        destination: `${studentPortalUrl}/register`,
+        permanent: true,
+      },
+    ];
+  },
 };
 
-// @next/bundle-analyzer resolves against the workspace-hoisted `next` install, whose
-// NextConfig type doesn't structurally match this app's own (newer) `next` version.
 export default withBundleAnalyzer(nextConfig as Parameters<typeof withBundleAnalyzer>[0]) as NextConfig;

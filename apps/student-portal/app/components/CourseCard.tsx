@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { shouldBypassImageOptimizer } from "@repo/utils/client-image";
 import Link from "next/link";
 import type { CourseLevel } from "@repo/database";
 
@@ -48,6 +49,7 @@ export default function CourseCard({
                         alt={title}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
+                        unoptimized={shouldBypassImageOptimizer(thumbnail)}
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                 ) : (

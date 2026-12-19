@@ -11,7 +11,7 @@ const withBundleAnalyzer = createBundleAnalyzer({
 
 const nextConfig: NextConfig = {
     transpilePackages: ["@repo/ui", "@repo/database", "@repo/types", "@repo/utils"],
-    serverExternalPackages: ["ssh2", "mysql2"],
+    serverExternalPackages: ["ssh2", "mysql2", "sharp"],
     env: {
         JWT_SECRET: process.env.JWT_SECRET ?? "",
     },
@@ -19,11 +19,18 @@ const nextConfig: NextConfig = {
         root: path.resolve(__dirname, "../../"),
     },
     images: {
-        unoptimized: true,
+        formats: ["image/avif", "image/webp"],
+        minimumCacheTTL: 2592000,
         remotePatterns: [
             {
                 protocol: "https",
-                hostname: "drive.google.com",
+                hostname: "nandenihon.com",
+                pathname: "/**",
+            },
+            {
+                protocol: "https",
+                hostname: "**.nandenihon.com",
+                pathname: "/**",
             },
             {
                 protocol: "https",
@@ -31,7 +38,7 @@ const nextConfig: NextConfig = {
             },
             {
                 protocol: "https",
-                hostname: "pub-3100e4c32b054e6598de798c71120dc1.r2.dev",
+                hostname: "**.r2.dev",
                 pathname: "/**",
             },
         ],

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import StarTag from "../../../../packages/ui/src/icons/StarTag";
+import { StarTag } from "@repo/ui";
 import {
   defaultLanguage,
   type LandingTranslations,
@@ -20,7 +20,7 @@ function HeroSection({ t, language }: HeroSectionProps) {
       : `/information/konseling/register?lang=${language}`;
 
   return (
-    <div className="relative lg:h-[800px] h-auto w-full bg-[url('/images/bg-class.png')] bg-cover bg-center">
+    <div className="relative lg:h-[800px] h-auto w-full bg-[url('/images/bg-class.webp')] bg-cover bg-center">
       {" "}
       <div className="relative max-w-7xl z-10 flex flex-col lg:flex-row pt-32 lg:pt-48 pb-16 px-6 lg:px-8 mx-auto lg:justify-between items-start">
         <div className="max-w-xl">
@@ -59,7 +59,7 @@ function HeroSection({ t, language }: HeroSectionProps) {
         </div>
 
         <Image
-          src="/images/SECTION.png"
+          src="/images/SECTION.webp"
           alt={t.imageAlt}
           width={520}
           height={392}

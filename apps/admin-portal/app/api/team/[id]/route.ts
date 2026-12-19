@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { queryMySQL, type RowDataPacket, type ResultSetHeader } from "@repo/database";
+import { queryMySQL, shouldSkipRuntimeDdl, type RowDataPacket, type ResultSetHeader } from "@repo/database";
 import type { Team, UpdateTeamInput, TeamResponse } from "@repo/types";
 
 interface RouteParams {
@@ -25,7 +25,10 @@ function toRequiredDate(value: unknown, fallback = DEFAULT_DATE): string {
     return /^\d{4}-\d{2}-\d{2}$/.test(trimmed) ? trimmed : fallback;
 }
 
+let teamColumnsEnsured = false;
+
 async function ensureTeamColumns(): Promise<void> {
+    if (shouldSkipRuntimeDdl() || teamColumnsEnsured) return;
     const rows = await queryMySQL<RowDataPacket[]>(
         "SHOW COLUMNS FROM team LIKE 'last_education'"
     );
@@ -35,6 +38,7 @@ async function ensureTeamColumns(): Promise<void> {
             "ALTER TABLE team ADD COLUMN last_education VARCHAR(100) NULL AFTER jlpt_level"
         );
     }
+    teamColumnsEnsured = true;
 }
 
 function normalizeTeamValue(key: keyof UpdateTeamInput, value: unknown): string | number | null {

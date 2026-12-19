@@ -93,6 +93,16 @@ function isVercelRuntime(): boolean {
     return process.env.VERCEL === "1";
 }
 
+export function shouldSkipRuntimeDdl(force = false): boolean {
+    if (force || process.env.AUTO_MIGRATE_SCHEMA === "true") {
+        return false;
+    }
+    return (
+        process.env.NODE_ENV === "production" &&
+        Boolean(process.env.NEXT_RUNTIME || isVercelRuntime())
+    );
+}
+
 function isLocalRuntime(): boolean {
     return process.env.NODE_ENV === "development" || !isVercelRuntime();
 }
@@ -428,9 +438,11 @@ export async function connectMySQL(): Promise<Pool> {
                 password: config.mysql.password,
                 database: config.mysql.database,
                 waitForConnections: true,
-                connectionLimit: isVercelRuntime() ? 1 : 10,
+                connectionLimit: isVercelRuntime() ? 2 : 10,
                 queueLimit: 0,
                 connectTimeout: 10000,
+                enableKeepAlive: true,
+                keepAliveInitialDelay: 10000,
                 timezone: "Z",
             });
 

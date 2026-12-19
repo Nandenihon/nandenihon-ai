@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { instagramProfileUrl } from "@/lib/contact";
+import { shouldBypassImageOptimizer } from "@/lib/images";
 
 interface TeamCardProps {
   name: string;
@@ -23,7 +24,14 @@ export const TeamCard = ({
   return (
     <div className="flex flex-col group h-full">
       <div className="relative w-full aspect-square rounded-tl-[40px] rounded-br-[40px] overflow-hidden shadow-lg border border-gray-100">
-        <Image src={imageSrc} alt={name} fill className="object-cover" />
+        <Image
+          src={imageSrc}
+          alt={name}
+          fill
+          sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
+          unoptimized={shouldBypassImageOptimizer(imageSrc)}
+          className="object-cover"
+        />
       </div>
 
       <div className="bg-[#2563EB] text-white text-sm font-medium p-[12px] rounded-tr-[20px] rounded-bl-[20px] w-[200px] mb-3">

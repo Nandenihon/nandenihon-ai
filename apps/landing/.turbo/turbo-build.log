@@ -2,39 +2,44 @@
 > landing@0.1.0 build
 > next build
 
-   ▲ Next.js 15.5.20
-   - Environments: .env.local
+▲ Next.js 16.2.10 (Turbopack)
 
-   Creating an optimized production build ...
- ✓ Compiled successfully in 1646ms
-   Linting and checking validity of types ...
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.5s
+  Finished TypeScript in 3.1s    ✓ Finished TypeScript in 3.1s 
+  Collecting page data using 7 workers in 1233ms    ✓ Collecting page data using 7 workers in 1233ms 
+Failed to fetch gallery page: Error: Please define MYSQL_USER, MYSQL_PASSWORD, and MYSQL_DATABASE environment variables
+    at h (.next/server/chunks/ssr/packages_database_src_index_ts_0u6a2av._.js:1:1250)
+    at p (.next/server/chunks/ssr/packages_database_src_index_ts_0u6a2av._.js:1:4997)
+    at G (.next/server/chunks/ssr/packages_database_src_index_ts_0u6a2av._.js:246:186)
+    at async e.revalidate (.next/server/chunks/ssr/[root-of-the-server]__0u3xy8x._.js:1:2119)
+    at async (.next/server/chunks/ssr/10xq_next_1hvxipw._.js:15:28958)
+    at async f (.next/server/chunks/ssr/[root-of-the-server]__0u3xy8x._.js:1:2400)
+✓ Generating static pages using 7 workers (15/15) in 157ms
+  Finalizing page optimization in 11ms    ✓ Finalizing page optimization in 11ms 
 
- ⚠ The Next.js plugin was not detected in your ESLint configuration. See https://nextjs.org/docs/app/api-reference/config/eslint#migrating-existing-config
-   Collecting page data ...
-News triggers were not created because the MySQL user lacks trigger/binlog privileges. Falling back to sync-on-read.
-   Generating static pages (0/65) ...
-   Generating static pages (16/65) 
-News triggers were not created because the MySQL user lacks trigger/binlog privileges. Falling back to sync-on-read.
-News triggers were not created because the MySQL user lacks trigger/binlog privileges. Falling back to sync-on-read.
-Error occurred prerendering page "/article/matcha-101-kiat-kiat-jepang-untuk-menjaga-keaslian-matcha". Read more: https://nextjs.org/docs/messages/prerender-error
-Error: Deadlock found when trying to get lock; try restarting transaction
-    at s (.next/server/chunks/231.js:1:5025)
-    at async D (.next/server/chunks/231.js:230:654)
-    at async H (.next/server/chunks/231.js:230:1915)
-    at async u (.next/server/app/article/[slug]/page.js:1:22006) {
-  code: 'ER_LOCK_DEADLOCK',
-  errno: 1213,
-  sqlState: '40001',
-  sqlMessage: 'Deadlock found when trying to get lock; try restarting transaction',
-  sql: 'CALL sync_all_news()',
-  digest: '1615220104'
-}
-Export encountered an error on /article/[slug]/page: /article/matcha-101-kiat-kiat-jepang-untuk-menjaga-keaslian-matcha, exiting the build.
- ⨯ Next.js build worker exited with code: 1 and signal: null
-npm error Lifecycle script `build` failed with error:
-npm error code 1
-npm error path /Applications/Project/nandenihon-ai/apps/landing
-npm error workspace landing@0.1.0
-npm error location /Applications/Project/nandenihon-ai/apps/landing
-npm error command failed
-npm error command sh -c next build
+Route (app)                          Revalidate  Expire
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /about
+├ ƒ /api/counseling
+├ ƒ /api/cron/sync-news
+├ ƒ /api/news
+├ ƒ /api/news/[slug]
+├ ƒ /api/testimony
+├ ƒ /article
+├ ● /article/[slug]
+├ ƒ /class
+├ ƒ /contact
+├ ○ /gallery                                 5m      1y
+├ ƒ /information
+├ ƒ /information/konseling/formulir
+├ ƒ /information/konseling/register
+├ ƒ /merchandise
+└ ƒ /uploads/[...path]
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

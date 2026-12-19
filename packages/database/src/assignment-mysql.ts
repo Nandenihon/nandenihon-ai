@@ -1,10 +1,11 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import { queryMySQL } from "./mysql-connection";
+import { queryMySQL, shouldSkipRuntimeDdl } from "./mysql-connection";
 import { ensureEnrollmentTables } from "./enrollment-mysql";
 
 let assignmentTablesReady: Promise<void> | null = null;
 
-export async function ensureAssignmentTables() {
+export async function ensureAssignmentTables(force = false) {
+    if (shouldSkipRuntimeDdl(force)) return;
     if (!assignmentTablesReady) {
         assignmentTablesReady = ensureAssignmentTablesUncached().catch((error) => {
             assignmentTablesReady = null;

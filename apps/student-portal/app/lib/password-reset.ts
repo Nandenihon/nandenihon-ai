@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { queryMySQL, type RowDataPacket } from "@repo/database";
+import { queryMySQL, shouldSkipRuntimeDdl, type RowDataPacket } from "@repo/database";
 import { findPreStudentByEmail, type PreStudentRow } from "./registration";
 
 export const RESET_OTP_TTL_MINUTES = 10;
@@ -65,7 +65,8 @@ export function verifyResetToken(token: string): { email: string } | null {
 
 let resetTableReady: Promise<void> | null = null;
 
-export async function ensurePasswordResetTable(): Promise<void> {
+export async function ensurePasswordResetTable(force = false): Promise<void> {
+    if (shouldSkipRuntimeDdl(force)) return;
     if (!resetTableReady) {
         resetTableReady = ensurePasswordResetTableUncached().catch((error) => {
             resetTableReady = null;

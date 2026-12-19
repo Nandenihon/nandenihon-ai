@@ -1,7 +1,8 @@
 "use client";
 
 import { HOME_SECTION_TITLE_CLASS } from "@/components/home/shared";
-import { defaultLanguage, type HomeTranslations, type Language } from "@/lib/i18n";
+import type { HomeTranslations } from "@/lib/i18n";
+import { defaultLanguage, type Language } from "@/lib/i18n-client";
 import type { ArticleView } from "@/lib/news";
 import Link from "next/link";
 import { useMemo, useState } from "react";

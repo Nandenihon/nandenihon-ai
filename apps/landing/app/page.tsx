@@ -25,7 +25,7 @@ const BackgroundPattern = () => (
   <div className="pointer-events-none absolute inset-x-0 top-0 h-[1100px] overflow-hidden" aria-hidden="true">
     <div className="absolute top-0 w-328 -mt-50 z-0 hidden lg:block">
       <Image
-        src="/images/pattern-hero.png"
+        src="/images/pattern-hero.webp"
         alt=""
         width={1200}
         height={1200}
@@ -35,16 +35,7 @@ const BackgroundPattern = () => (
       />
     </div>
 
-    <div className="absolute top-0 right-0 z-0">
-      <Image
-        src="/images/vector-gradient.png"
-        alt=""
-        width={800}
-        height={800}
-        sizes="(min-width: 1024px) 800px, 60vw"
-        aria-hidden="true"
-      />
-    </div>
+    <div className="absolute -top-24 -right-24 z-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,_rgba(37,99,235,0.22)_0%,_rgba(168,193,247,0.24)_38%,_rgba(249,168,212,0.14)_62%,_transparent_76%)] blur-3xl lg:h-[760px] lg:w-[760px]" />
   </div>
 );
 
@@ -93,7 +84,7 @@ const HeroSection = ({
 
     <div className="hidden lg:block animate-float">
       <Image
-        src="/images/hero.png"
+        src="/images/hero.webp"
         alt={t.imageAlt}
         width={638}
         height={530}
@@ -108,7 +99,7 @@ const HeroSection = ({
 const getPublicationArticles = unstable_cache(async () => {
   try {
     // listNewsSummary skips LONGTEXT content — homepage cards only need title/image/excerpt
-    const news = await listNewsSummary({ limit: 30 });
+    const news = await listNewsSummary({ limit: 18 });
     return news.data.map(mapNewsSummaryToArticle);
   } catch (error) {
     console.error("Failed to fetch homepage publications:", error);

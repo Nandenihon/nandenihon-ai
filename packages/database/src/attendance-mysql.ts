@@ -1,5 +1,5 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import { getConnection, queryMySQL } from "./mysql-connection";
+import { getConnection, queryMySQL, shouldSkipRuntimeDdl } from "./mysql-connection";
 import { ensureEnrollmentTables } from "./enrollment-mysql";
 
 export type AttendanceStatus = "present" | "late" | "excused" | "absent";
@@ -14,7 +14,8 @@ let attendanceTablesReady: Promise<void> | null = null;
  * Attendance for enrollment-portal classes. Replaces the legacy `class_attendance` table, which
  * keyed rows on the marketing `class` table and the legacy `students` table.
  */
-export async function ensureAttendanceTables() {
+export async function ensureAttendanceTables(force = false) {
+    if (shouldSkipRuntimeDdl(force)) return;
     if (!attendanceTablesReady) {
         attendanceTablesReady = ensureAttendanceTablesUncached().catch((error) => {
             attendanceTablesReady = null;

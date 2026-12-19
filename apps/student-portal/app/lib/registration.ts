@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { queryMySQL, type ResultSetHeader, type RowDataPacket } from "@repo/database";
+import { queryMySQL, shouldSkipRuntimeDdl, type ResultSetHeader, type RowDataPacket } from "@repo/database";
 
 export const OTP_TTL_MINUTES = 10;
 export const OTP_RESEND_SECONDS = 60;
@@ -99,7 +99,8 @@ export function verifyRegistrationToken(token: string): { preStudentId: number; 
 
 let registrationTablesReady: Promise<void> | null = null;
 
-export async function ensureRegistrationTables(): Promise<void> {
+export async function ensureRegistrationTables(force = false): Promise<void> {
+    if (shouldSkipRuntimeDdl(force)) return;
     if (!registrationTablesReady) {
         registrationTablesReady = ensureRegistrationTablesUncached().catch((error) => {
             registrationTablesReady = null;

@@ -1,4 +1,4 @@
-import { queryMySQL, type ResultSetHeader, type RowDataPacket } from "./mysql-connection";
+import { queryMySQL, shouldSkipRuntimeDdl, type ResultSetHeader, type RowDataPacket } from "./mysql-connection";
 
 export interface GalleryItem {
     id: number;
@@ -70,7 +70,8 @@ function normalizeLimit(value: number | undefined) {
     return Math.min(value, 120);
 }
 
-export async function ensureGalleryTable(): Promise<void> {
+export async function ensureGalleryTable(force = false): Promise<void> {
+    if (shouldSkipRuntimeDdl(force)) return;
     if (!galleryReady) {
         galleryReady = queryMySQL(`
             CREATE TABLE IF NOT EXISTS gallery (
