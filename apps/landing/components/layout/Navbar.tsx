@@ -57,6 +57,7 @@ export default function NewNavbar() {
       href: "/information",
       children: [
         { name: t.counseling, href: "/information" },
+        { name: t.studyInfo, href: "/study-info" },
         { name: t.merchandise, href: "/merchandise" },
         { name: t.gallery, href: "/gallery" },
       ],

@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
     turbopack: {
         root: path.resolve(__dirname, "../../"),
     },
+    webpack: (config, { isServer }) => {
+        if (isServer) {
+            config.externals = [
+                ...(Array.isArray(config.externals) ? config.externals : [config.externals].filter(Boolean)),
+                "sharp",
+            ];
+        }
+        return config;
+    },
     images: {
         formats: ["image/avif", "image/webp"],
         minimumCacheTTL: 2592000,
