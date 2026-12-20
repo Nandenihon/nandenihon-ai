@@ -3,6 +3,7 @@ import {
   HOME_SECTION_TITLE_CLASS,
   resolveUploadUrl,
 } from "@/components/home/shared";
+import { shouldBypassImageOptimizer } from "@/lib/images";
 import type { HomeTranslations } from "@/lib/i18n";
 import { queryMySQL, type RowDataPacket } from "@repo/database";
 import type { Testimony } from "@repo/types";
@@ -43,6 +44,7 @@ const TestimonialCard = ({
   t: HomeTranslations["testimonials"];
 }) => {
   const name = item.nickname || t.anonymous;
+  const photoSrc = resolveUploadUrl(item.photo);
 
   return (
     // Right margin (not flex gap) keeps both marquee halves the same width, so the loop is seamless.
@@ -62,12 +64,13 @@ const TestimonialCard = ({
           )}
         </div>
         <Image
-          src={resolveUploadUrl(item.photo)}
+          src={photoSrc}
           className="absolute bottom-4 right-4 size-20 rounded-full border-[6px] border-white object-cover sm:right-5 sm:size-24 sm:border-8"
           alt={name}
           width={100}
           height={100}
           sizes="100px"
+          unoptimized={shouldBypassImageOptimizer(photoSrc)}
         />
       </article>
     </div>

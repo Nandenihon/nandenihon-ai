@@ -202,7 +202,7 @@ export default function KonselingForm({ t }: { t: FormTranslations }) {
 
       <section
         className="min-h-screen bg-cover bg-center px-4 py-10"
-        style={{ backgroundImage: "url('/images/vector-hero.png')" }}
+        style={{ backgroundImage: "url('/images/vector-hero.webp')" }}
       >
         <div className="mt-[100px] flex flex-col items-center">
           {/* Header Card */}

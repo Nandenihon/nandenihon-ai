@@ -6,9 +6,13 @@
     "types": "./src/index.ts",
     "exports": {
         ".": "./src/index.ts",
-        "./logger": "./src/logger.ts",
         "./r2-upload": "./src/r2-upload.ts",
-        "./jakarta-time": "./src/jakarta-time.ts"
+        "./jakarta-time": "./src/jakarta-time.ts",
+        "./image-optimize": "./src/image-optimize.ts",
+        "./client-image": "./src/client-image.ts"
+    },
+    "dependencies": {
+        "sharp": "^0.35.6"
     },
     "devDependencies": {
         "@types/node": "^20",

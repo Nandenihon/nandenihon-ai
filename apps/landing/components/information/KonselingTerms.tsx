@@ -29,7 +29,7 @@ export default function KonselingTerms({ t, formHref }: KonselingTermsProps) {
     <div
       className="min-h-screen pt-28 lg:pt-48 pb-24 px-4 sm:px-6 relative overflow-hidden"
       style={{
-        backgroundImage: "url('/images/vector-hero.png')",
+        backgroundImage: "url('/images/vector-hero.webp')",
         backgroundRepeat: "repeat",
         backgroundSize: "cover",
         backgroundPosition: "left top",

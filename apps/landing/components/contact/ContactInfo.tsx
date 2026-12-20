@@ -116,7 +116,7 @@ export default function ContactInfo({ t }: ContactInfoProps) {
             }}
       >
         <Image
-           src="/images/vector-contact.png"
+           src="/images/vector-contact.webp"
            alt={t.vectorAlt}
            width={440}
            height={209}

@@ -3,6 +3,7 @@ export {
     queryMySQL,
     getConnection,
     closeMySQLConnection,
+    shouldSkipRuntimeDdl,
     type Pool,
     type PoolConnection,
     type RowDataPacket,

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { compressImageInBrowser } from "@repo/utils/client-image";
 
 type Profile = {
     id: number;
@@ -69,7 +70,8 @@ export default function ProfilePage() {
         if (!file) return;
         setUploadingAvatar(true); setNotice(null);
         try {
-            const formData = new FormData(); formData.append("file", file);
+            const compressed = await compressImageInBrowser(file, { maxDimension: 512, quality: 0.82 });
+            const formData = new FormData(); formData.append("file", compressed);
             const response = await fetch("/api/profile/avatar", { method: "POST", body: formData });
             const data = await response.json(); if (!response.ok) throw new Error(data.error);
             setProfile((current) => current ? { ...current, avatar_url: data.avatarUrl } : current);

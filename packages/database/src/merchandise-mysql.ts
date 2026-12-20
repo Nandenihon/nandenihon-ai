@@ -1,4 +1,4 @@
-import { queryMySQL, type ResultSetHeader, type RowDataPacket } from "./mysql-connection";
+import { queryMySQL, shouldSkipRuntimeDdl, type ResultSetHeader, type RowDataPacket } from "./mysql-connection";
 
 export interface MerchandiseItem {
     id: number;
@@ -75,7 +75,8 @@ function normalizeLimit(value: number | undefined) {
     return Math.min(value, 120);
 }
 
-export async function ensureMerchandiseTable(): Promise<void> {
+export async function ensureMerchandiseTable(force = false): Promise<void> {
+    if (shouldSkipRuntimeDdl(force)) return;
     if (!merchandiseReady) {
         merchandiseReady = queryMySQL(`
             CREATE TABLE IF NOT EXISTS merchandise (

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { resolveUploadImageUrl } from "@/lib/images";
+import { resolveUploadImageUrl, shouldBypassImageOptimizer } from "@/lib/images";
 import type { GalleryPhoto } from "./GalleryGrid";
 
 interface GalleryLightboxProps {
@@ -10,6 +10,7 @@ interface GalleryLightboxProps {
 }
 
 export default function GalleryLightbox({ item, onClose }: GalleryLightboxProps) {
+  const imageSrc = resolveUploadImageUrl(item.imageUrl);
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
@@ -23,11 +24,12 @@ export default function GalleryLightbox({ item, onClose }: GalleryLightboxProps)
       >
         <div className="relative min-h-[360px] bg-neutral-90 lg:min-h-[620px]">
           <Image
-            src={resolveUploadImageUrl(item.imageUrl)}
+            src={imageSrc}
             alt={item.title}
             fill
             className="object-contain"
             sizes="(min-width: 1024px) 70vw, 100vw"
+            unoptimized={shouldBypassImageOptimizer(imageSrc)}
             priority
           />
         </div>

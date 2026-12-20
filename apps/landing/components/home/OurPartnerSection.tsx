@@ -11,10 +11,10 @@ type Partner = {
 };
 
 const partners = [
-  { name: "Arka Learn", src: "/images/partner/arkalearn.png" },
-  { name: "Jurnal Post", src: "/images/partner/jurnal-post.jpg" },
-  { name: "Meiko Global", src: "/images/partner/meiko-global.png" },
-  { name: "Smiling Kids", src: "/images/partner/smiling-kids.png" },
+  { name: "Arka Learn", src: "/images/partner/arkalearn.webp" },
+  { name: "Jurnal Post", src: "/images/partner/jurnal-post.webp" },
+  { name: "Meiko Global", src: "/images/partner/meiko-global.webp" },
+  { name: "Smiling Kids", src: "/images/partner/smiling-kids.webp" },
 ] as const satisfies readonly Partner[];
 
 const partnerItems = duplicateForMarquee(partners);

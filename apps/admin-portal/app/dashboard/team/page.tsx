@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
+import { shouldBypassImageOptimizer } from "@repo/utils/client-image";
 import type { Team } from "@repo/types";
 import TeamModal from "./TeamModal";
 import { useDebouncedValue } from "@/app/hooks/useDebouncedValue";
@@ -124,7 +125,7 @@ export default function TeamPage() {
                     {team.map((member) => (
                         <div key={member.id} className="bg-absolute-white rounded-2xl border border-neutral-20 p-6 hover:shadow-md transition-shadow flex flex-col items-center text-center gap-4">
                             {member.photo ? (
-                                <Image src={member.photo} alt={member.full_name || ""} width={64} height={64} className="w-16 h-16 rounded-full object-cover" />
+                                <Image src={member.photo} alt={member.full_name || ""} width={64} height={64} unoptimized={shouldBypassImageOptimizer(member.photo)} className="w-16 h-16 rounded-full object-cover" />
                             ) : (
                                 <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary-base to-primary-70 flex items-center justify-center text-absolute-white text-2xl font-bold">
                                     {(member.full_name || "?").charAt(0)}

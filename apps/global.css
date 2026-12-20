@@ -356,3 +356,16 @@
   width: 100%;
   left: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-float,
+  .cta-pulse,
+  .reveal,
+  .title-reveal::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

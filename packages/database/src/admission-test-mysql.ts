@@ -1,5 +1,5 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import { getConnection, queryMySQL } from "./mysql-connection";
+import { getConnection, queryMySQL, shouldSkipRuntimeDdl } from "./mysql-connection";
 import { ensureAssignmentTables } from "./assignment-mysql";
 
 export type AttemptStatus = "in_progress" | "completed";
@@ -30,7 +30,8 @@ async function ensureIndex(tableName: string, indexName: string, definition: str
 
 let admissionTestTablesReady: Promise<void> | null = null;
 
-export async function ensureAdmissionTestTables(): Promise<void> {
+export async function ensureAdmissionTestTables(force = false): Promise<void> {
+    if (shouldSkipRuntimeDdl(force)) return;
     if (!admissionTestTablesReady) {
         admissionTestTablesReady = ensureAdmissionTestTablesUncached().catch((error) => {
             admissionTestTablesReady = null;
@@ -108,8 +109,8 @@ let studentsTableEnsured = false;
  * class_test_payments. `user_id` is the new source of truth linking a row
  * here back to the login identity in `users`.
  */
-export async function ensureStudentsTable(): Promise<void> {
-    if (studentsTableEnsured) return;
+export async function ensureStudentsTable(force = false): Promise<void> {
+    if (shouldSkipRuntimeDdl(force) || studentsTableEnsured) return;
     const columns = await queryMySQL<RowDataPacket[]>("SHOW COLUMNS FROM students");
     const names = new Set(columns.map((column) => String(column.Field)));
 

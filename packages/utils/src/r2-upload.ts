@@ -322,10 +322,6 @@ async function signedR2Fetch(method: "GET" | "PUT", key: string, options: R2Fetc
         body: options.body ? new Uint8Array(options.body) : undefined,
     };
 
-    if (method === "GET") {
-        fetchInit.cache = "no-store";
-    }
-
     return fetch(url, fetchInit);
 }
 
@@ -364,17 +360,26 @@ export async function uploadFileToR2(input: R2UploadInput): Promise<R2UploadResu
 
 export async function fetchR2Object(key: string) {
     for (const lookupKey of getR2LookupKeys(key)) {
+        let shouldTryPublicFallback = true;
+
         try {
             const signedResponse = await signedR2Fetch("GET", lookupKey, { requireCredentials: true });
             if (signedResponse.ok) {
                 return signedResponse;
             }
+            if (signedResponse.status === 404) {
+                shouldTryPublicFallback = false;
+            }
         } catch {
             // Public R2 URLs can still work for read-only access if credentials are unavailable.
         }
 
+        if (!shouldTryPublicFallback) {
+            continue;
+        }
+
         try {
-            const publicResponse = await fetch(buildR2PublicUrl(lookupKey), { cache: "no-store" });
+            const publicResponse = await fetch(buildR2PublicUrl(lookupKey));
             if (publicResponse.ok) {
                 return publicResponse;
             }

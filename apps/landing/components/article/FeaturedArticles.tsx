@@ -1,12 +1,10 @@
 "use client";
 
 import type { ArticleView } from "@/lib/news";
-import {
-  defaultLanguage,
-  type LandingTranslations,
-  type Language,
-} from "@/lib/i18n";
+import type { LandingTranslations } from "@/lib/i18n";
+import { defaultLanguage, type Language } from "@/lib/i18n-client";
 import { CategoryTag } from "@repo/ui";
+import { shouldBypassImageOptimizer } from "@/lib/images";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -77,9 +75,11 @@ export default function FeaturedArticles({
             }`}
           >
             <Image
-              src={article.image || "/images/placeholder.jpg"}
+              src={article.image || "/images/placeholder.webp"}
               alt={article.title}
               fill
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              unoptimized={shouldBypassImageOptimizer(article.image)}
               className="object-cover h-100"
               priority={index === 0}
             />

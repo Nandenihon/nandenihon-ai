@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { shouldBypassImageOptimizer } from "@repo/utils/client-image";
 import CategoryTag from "./CategoryTag";
 
 export interface CardNewsProps {
@@ -29,9 +30,11 @@ export const CardNews = ({
     >
       <div className="relative h-48 w-full overflow-hidden rounded-lg">
         <Image
-          src={image || "/images/placeholder.jpg"}
+          src={image || "/images/placeholder.webp"}
           alt={title}
           fill
+          sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+          unoptimized={shouldBypassImageOptimizer(image)}
           className="object-cover group-hover:scale-110 transition-transform duration-500"
         />
         <CategoryTag

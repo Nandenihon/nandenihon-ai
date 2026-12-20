@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { CategoryTag } from "@repo/ui";
+import { shouldBypassImageOptimizer } from "@/lib/images";
 
 interface TocItem {
   id: string;
@@ -131,9 +132,11 @@ export default function ArticleSidebar({
                 >
                   <div className="relative w-20 h-16 rounded-lg overflow-hidden flex-shrink-0">
                     <Image
-                      src={article.image || "/images/placeholder.jpg"}
+                      src={article.image || "/images/placeholder.webp"}
                       alt={article.title}
                       fill
+                      sizes="80px"
+                      unoptimized={shouldBypassImageOptimizer(article.image)}
                       className="object-cover group-hover:scale-110 transition-transform duration-300"
                     />
                   </div>
